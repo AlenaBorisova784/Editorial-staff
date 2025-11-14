@@ -16,15 +16,21 @@ INSERT INTO Albums (title, release_year) VALUES
 ('Album 2018', 2018),
 ('Album 2021', 2021);
 
-INSERT INTO Tracks (title, duration, album_id, artist_id) VALUES
-('Track A', '00:03:45', 1, 1),
-('Track B', '00:04:20', 2, 2),
-('Track C', '00:05:10', 3, 3),
-('Track D', '00:02:50', 4, 4),
-('Track E', '00:04:00', 1, 1),
-('Track F', '00:03:30', 2, 4);
+INSERT INTO Album_Artists (album_id, artist_id) VALUES
+(1, 1),
+(2, 2),
+(3, 3),
+(4, 4);
 
-INSERT INTO "Compilation" (name, release_year) VALUES
+INSERT INTO Tracks (title, duration, album_id) VALUES
+('Track A', '00:03:45', 1),
+('Track B', '00:04:20', 2),
+('Track C', '00:05:10', 3),
+('Track D', '00:02:50', 4),
+('Track E', '00:04:00', 1),
+('Track F', '00:03:30', 2);
+
+INSERT INTO Compilation (name, release_year) VALUES
 ('Compilation 2019', 2019),
 ('Compilation 2020', 2020),
 ('Compilation 2021', 2021),

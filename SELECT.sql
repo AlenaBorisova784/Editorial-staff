@@ -8,7 +8,7 @@ FROM Tracks
 WHERE EXTRACT(EPOCH FROM duration) >= 210;
 
 SELECT name
-FROM "Compilation"
+FROM Compilation
 WHERE release_year BETWEEN 2018 AND 2020;
 
 SELECT name
@@ -17,8 +17,10 @@ WHERE POSITION(' ' IN name) = 0;
 
 SELECT title
 FROM Tracks
-WHERE LOWER(title) LIKE '%мой%'
-   OR LOWER(title) LIKE '%my%';
+WHERE LOWER(title) ILIKE 'my'
+   OR LOWER(title) ILIKE 'my %'
+   OR LOWER(title) ILIKE '% my'
+   OR LOWER(title) ILIKE '% my %';
 
 SELECT g.name AS genre, COUNT(DISTINCT ag.artist_id) AS artist_count
 FROM Genres g
@@ -49,7 +51,7 @@ WHERE a.id NOT IN (
 GROUP BY a.id, a.name;
 
 SELECT DISTINCT c.name
-FROM "Compilation" c
+FROM Compilation c
 JOIN Compilation_Tracks ct ON c.id = ct.compilation_id
 JOIN Tracks t ON ct.track_id = t.id
 JOIN Track_Artists at ON t.id = at.track_id
